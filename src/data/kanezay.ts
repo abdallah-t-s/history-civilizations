@@ -9,10 +9,26 @@ export type KanEzayEpisode = {
   topicEn: string;
   topicAr: string;
   url?: string;
+  removed?: boolean;
   summaryAr: string;
   summaryEn: string;
   sources: KanEzaySource[];
   chapters?: [string, string][];
+};
+
+export const KAN_EZAY_VIDEO_GONE: Record<string, string> = {
+  ar: "الفيديو ده مش متاح حاليًا على القناة.",
+  en: "This video is no longer available on the channel.",
+  de: "Dieses Video ist derzeit nicht auf dem Kanal verfügbar.",
+  fr: "Cette vidéo n'est plus disponible sur la chaîne.",
+  es: "Este vídeo ya no está disponible en el canal.",
+  it: "Questo video non è più disponibile sul canale.",
+  zh: "该视频目前在频道上不可用。",
+  hi: "यह वीडियो अभी चैनल पर उपलब्ध नहीं है।",
+  pt: "Este vídeo não está mais disponível no canal.",
+  ru: "Это видео сейчас недоступно на канале.",
+  bn: "এই ভিডিওটি এখন চ্যানেলে পাওয়া যাচ্ছে না।",
+  id: "Video ini tidak tersedia di kanal saat ini.",
 };
 
 export const kanEzayEpisodes: KanEzayEpisode[] = [
@@ -185,7 +201,7 @@ export const kanEzayEpisodes: KanEzayEpisode[] = [
     ],
   },
   {
-        n: 15, title: "كان ازاي بيحفر البير؟", topicEn: "Digging wells", topicAr: "حفر البير", url: "https://youtu.be/i_x45pvqBWQ",
+        n: 15, title: "كان ازاي بيحفر البير؟", topicEn: "Digging wells", topicAr: "حفر البير", url: "https://youtu.be/i_x45pvqBWQ", removed: true,
     summaryAr: "الميّة أصل الحياة، والإنسان من أول يوم بيدوّر عليها. من أولاد سيدنا آدم عليه السلام اللي سكنوا جنب الأنهار والعيون، لحد الناس اللي حفروا الأرض بإيديهم عشان يلاقوا الميّة. الحلقة دي عن البير: إزاي اتحفر واتبنى، وقصصه في زمزم ومدين وحكاية سيدنا يوسف، والشادوف والساقية في مصر، وبير يوسف في قلعة صلاح الدين، وبير رومة، والأسبلة.",
     summaryEn: "Water is the source of life, and humans have searched for it from the very first day. From the children of Prophet Adam, peace be upon him, who settled beside rivers and springs, to the people who dug the earth with their own hands to find water. The episode covers how a well is dug and lined, the stories of Zamzam and Midian and the story of Prophet Yusuf, the shaduf and the saqiya in Egypt, Joseph's Well in the Cairo Citadel, the well of Rumah, and the public water fountains (asbila).",
     chapters: [
@@ -214,7 +230,7 @@ export const kanEzayEpisodes: KanEzayEpisode[] = [
     ],
   },
   {
-    n: 16, title: "كان ازاي بيبني بيته؟", topicEn: "Building a house", topicAr: "بناء البيت", url: "https://youtu.be/gbndDNV3fOk",
+    n: 16, title: "كان ازاي بيبني بيته؟", topicEn: "Building a house", topicAr: "بناء البيت", url: "https://youtu.be/gbndDNV3fOk", removed: true,
     summaryAr: "البيت أول حاجة الإنسان احتاجها: سقف يحميه من الشمس والبرد. الحلقة بتحكي حكاية البيت من الخيمة وبيت الشعر، لطين النيل واللبن والطوب الني في مصر، وقرية دير المدينة، وبيوت أرض الرافدين حوالين الفناء، وبيوت ثمود المنحوتة في الجبل، والمشربية والملقف في بيوت القاهرة القديمة، وبناء الكعبة ومسجد المدينة، وبيوت النوبة والصعيد، وأدب دخول البيوت.",
     summaryEn: "Shelter came first: a roof against the sun, the cold and the wind. The episode tells the story of the house, from the tent and the Bedouin goat-hair house to Nile mud and mudbrick in Egypt, the workers' village of Deir el-Medina, Mesopotamian houses built around a courtyard, the rock-cut dwellings of Thamud at Hegra, the mashrabiya and wind catcher (malqaf) of old Cairo houses, the building of the Kaaba and the Prophet's Mosque in Medina, Nubian and Upper Egyptian houses, and the etiquette of entering a home.",
     chapters: [
@@ -243,7 +259,7 @@ export const kanEzayEpisodes: KanEzayEpisode[] = [
     ],
   },
   {
-    n: 17, title: "كان ازاي بيزرع؟", topicEn: "Farming and harvest", topicAr: "الزرع والحصاد", url: "https://youtu.be/Rg-bl36r44I",
+    n: 17, title: "كان ازاي بيزرع؟", topicEn: "Farming and harvest", topicAr: "الزرع والحصاد", url: "https://youtu.be/Rg-bl36r44I", removed: true,
     summaryAr: "حبة صغيرة تتدفن في الأرض، وبعد شهور تطلع سنابل. الحلقة بتحكي ازاي الزرع غيّر حياة الإنسان كلها: الحرث والبذر والري والحصاد والتخزين، في مصر والعراق والصين وأمريكا وأفريقيا، وازاي الزرع علّم الإنسان الصبر والتوكل والعمل.",
     summaryEn: "One small seed goes into the ground and comes up months later as ears of grain. The episode follows how farming changed the whole shape of human life, from ploughing, sowing and irrigation to harvest and storage in Egypt, Iraq, China, the Americas and Africa, and how farming taught patience, trust and steady work.",
     chapters: [
@@ -272,7 +288,7 @@ export const kanEzayEpisodes: KanEzayEpisode[] = [
       { title: "الزراعة والنيل في مصر القديمة - وزارة السياحة والآثار المصرية", url: "https://egymonuments.gov.eg/" },
     ],
   },  {
-    n: 18, title: "كان ازاي ربّى الحيوان؟", topicEn: "Herding livestock", topicAr: "الرعي والماشية", url: "https://youtu.be/8pVknniREH0",
+    n: 18, title: "كان ازاي ربّى الحيوان؟", topicEn: "Herding livestock", topicAr: "الرعي والماشية", url: "https://youtu.be/8pVknniREH0", removed: true,
     summaryAr: "قبل التلاجة وقبل السوق، كان فيه قطيع بيمشي ورا راعي. الحلقة بتحكي حكاية الرعي: الغنم والمعز والبقر، واللبن والجبنة والصوف والجلد، وازاي الحيوان اللي كان بيهرب من الإنسان بقى شريك في بيته، وإيه اللي الرعي علّمنا عن الرحمة بالحيوان.",
     summaryEn: "Before refrigerators and markets there was a herd walking behind a shepherd. The episode tells the story of herding: sheep, goats and cattle, milk and cheese, wool and hide, how the animal that once fled from humans became a partner in the household, and what herding taught people about mercy to animals.",
     chapters: [

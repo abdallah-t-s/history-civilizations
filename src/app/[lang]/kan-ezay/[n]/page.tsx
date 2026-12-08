@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { LANGS, isLang, type Lang } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { KAN_EZAY_CHANNEL, KAN_EZAY_SUBSCRIBE, kanEzayEpisodes, kanEzayPublished } from "@/data/kanezay";
+import { KAN_EZAY_CHANNEL, KAN_EZAY_SUBSCRIBE, KAN_EZAY_VIDEO_GONE, kanEzayEpisodes, kanEzayPublished } from "@/data/kanezay";
 import { detailMetadata } from "@/lib/seo";
 
 type P = { params: Promise<{ lang: string; n: string }> };
@@ -58,10 +58,10 @@ export default async function KanEzayEpisode({ params }: P) {
         <p className="text-sm text-muted">#{ep.n} · {lang === "ar" ? ep.topicAr : ep.topicEn}</p>
         <h1 lang="ar" dir="rtl" className="mt-1 font-display text-3xl font-bold sm:text-4xl">{ep.title}</h1>
         <p className="mt-5 flex flex-wrap gap-3">
-          {ep.url ? (
+          {ep.url && !ep.removed ? (
             <a href={ep.url} target="_blank" rel="noopener noreferrer" className="rounded-md bg-lapis px-4 py-2 font-bold text-white hover:opacity-90">{t.watch}</a>
           ) : (
-            <span className="rounded-md border border-line bg-surface px-4 py-2 text-sm text-muted">{t.soon}</span>
+            <span className="rounded-md border border-line bg-surface px-4 py-2 text-sm text-muted">{ep.removed ? (KAN_EZAY_VIDEO_GONE[lang] ?? KAN_EZAY_VIDEO_GONE.en) : t.soon}</span>
           )}
           <a href={KAN_EZAY_CHANNEL} target="_blank" rel="noopener noreferrer" className="rounded-md border border-line bg-surface px-4 py-2 font-bold hover:border-lapis">{t.visit}</a>
           <a href={KAN_EZAY_SUBSCRIBE} target="_blank" rel="noopener noreferrer" className="rounded-md border border-line bg-surface px-4 py-2 font-bold hover:border-lapis">{t.sub}</a>

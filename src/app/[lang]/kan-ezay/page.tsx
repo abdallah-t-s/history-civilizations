@@ -4,7 +4,7 @@ import { isLang, type Lang } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { alternatesFor } from "@/lib/site";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { KAN_EZAY_CHANNEL, KAN_EZAY_SUBSCRIBE, kanEzayPublished } from "@/data/kanezay";
+import { KAN_EZAY_CHANNEL, KAN_EZAY_SUBSCRIBE, KAN_EZAY_VIDEO_GONE, kanEzayPublished } from "@/data/kanezay";
 
 type P = { params: Promise<{ lang: string }> };
 
@@ -126,8 +126,10 @@ export default async function KanEzay({ params }: P) {
           <li key={e.n} className="rounded-md border border-line bg-surface p-4">
             <p className="text-sm text-muted">{e.n} · {lang === "ar" ? e.topicAr : e.topicEn}</p>
             <Link href={`/${lang}/kan-ezay/${e.n}/`} lang="ar" dir="rtl" className="mt-1 block font-display text-lg font-bold hover:text-lapis">{e.title}</Link>
-            {e.url ? (
+            {e.url && !e.removed ? (
               <a href={e.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-lapis underline underline-offset-4">{t.watch}</a>
+            ) : e.removed ? (
+              <span className="mt-2 inline-block text-sm text-muted">{KAN_EZAY_VIDEO_GONE[lang] ?? KAN_EZAY_VIDEO_GONE.en}</span>
             ) : null}
           </li>
         ))}
